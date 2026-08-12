@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Catalogue Auto Task",
+  "short_name": "CAT Auto",
+  "version": "1.0.0",
+  "description": "Fills Catalogue Report tasks from a queue with a configurable wait time.",
+  "permissions": ["storage", "tabs", "alarms", "notifications"],
+  "host_permissions": ["https://catalougereport.lovable.app/*"],
+  "action": {
+    "default_title": "Catalogue Auto Task",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://catalougereport.lovable.app/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

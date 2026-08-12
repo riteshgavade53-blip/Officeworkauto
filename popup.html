@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue Auto</title>
+
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Catalogue Auto Task</h2>
+
+    <div class="statusBox">
+        <span id="status">Stopped</span>
+    </div>
+
+    <div id="workTime" class="workTime">Today's time: 0h 00m / 8h 30m</div>
+    <div id="activeTaskTimer" class="activeTaskTimer" hidden></div>
+    <div id="lockStatus" class="lockStatus">Locked tab: None</div>
+    <button id="changeLock" class="changeLock">Change locked tab</button>
+    <div id="timeLimitNotice" class="timeLimitNotice" hidden>Time limit exceeded for today. Please continue tomorrow.</div>
+
+    <button id="extensionToggle" class="toggle on">Extension: ON</button>
+
+    <details class="bulkBox">
+        <summary>Bulk paste tasks</summary>
+        <p>Excel/CSV se paste karein. Order: Ticket, POS, Restaurant, Platform, Category, Attachment, Owner, AI, Wait</p>
+        <textarea id="bulkTasks" rows="5" placeholder="T-101, POS-1, Cafe A, Swiggy, Food, Screenshot, 9876543210, No, 10"></textarea>
+        <button id="importTasks">Import pasted tasks</button>
+    </details>
+
+    <div class="form">
+
+        <input
+            type="text"
+            id="ticket"
+            placeholder="Ticket ID"
+        >
+
+        <input
+            type="text"
+            id="pos"
+            placeholder="POS ID"
+        >
+
+        <input
+            type="text"
+            id="restaurant"
+            placeholder="Restaurant Name"
+        >
+
+        <select id="platform">
+            <option value="">Platform</option>
+            <option value="Swiggy">Swiggy</option>
+            <option value="Zomato">Zomato</option>
+            <option value="Both">Both</option>
+        </select>
+
+        <select id="category">
+            <option value="">Category</option>
+            <option value="Fresh">Fresh</option>
+            <option value="Updation">Updation</option>
+            <option value="Multi">Multi</option>
+        </select>
+
+        <input
+            type="text"
+            id="attachment"
+            placeholder="Attachment Type"
+        >
+
+        <input
+            type="text"
+            id="owner"
+            placeholder="Owner Number"
+        >
+
+        <select id="ai">
+            <option value="No">AI Used : No</option>
+            <option value="Yes">AI Used : Yes</option>
+        </select>
+
+        <input
+            type="number"
+            id="wait"
+            value="10"
+            min="1"
+            placeholder="Wait Minutes"
+        >
+
+        <button id="addTask">
+            Add Task
+        </button>
+
+    </div>
+
+    <div class="queueHeader">
+        <span>Task Queue</span>
+        <span id="queueSummary" class="queueSummary">0 Pending</span>
+    </div>
+
+    <div id="taskList">
+
+        <div class="empty">
+            No Tasks Added
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <button id="start">
+            ▶ Start
+        </button>
+
+        <button id="pause">
+            ⏸ Pause
+        </button>
+
+        <button id="clear">
+            🗑 Clear
+        </button>
+
+        <button id="resetLimit" title="Reset only today's extension time counter">Reset today's limit</button>
+    </div>
+
+</div>
+
+<script src="popup.js"></script>
+
+</body>
+</html>

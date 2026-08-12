@@ -1,0 +1,264 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    width:390px;
+    background:#f4f6f9;
+    padding:12px;
+}
+
+.container{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+h2{
+    text-align:center;
+    font-size:20px;
+    color:#222;
+}
+
+.statusBox{
+    text-align:center;
+}
+
+.workTime{ text-align:center; margin-top:-6px; font-size:12px; color:#56616d; }
+.activeTaskTimer{ background:#e8f7ee; border:1px solid #b9e2c8; border-radius:7px; padding:8px 10px; color:#146c3a; font-size:13px; font-weight:bold; text-align:center; }
+.lockStatus{ background:#e8f7ee; border:1px solid #b9e2c8; border-radius:7px; padding:8px 10px; color:#146c3a; font-size:12px; text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.changeLock{ background:#e8f0ff; color:#1766c0; padding:8px; font-size:12px; }
+.changeLock:disabled{ opacity:.55; cursor:not-allowed; }
+.timeLimitNotice{ background:#fff0f1; border:1px solid #f3c1c7; border-radius:7px; padding:8px 10px; color:#a61e2b; font-size:12px; text-align:center; }
+
+#status{
+    display:inline-block;
+    background:#dc3545;
+    color:#fff;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+#restaurant, #category, #attachment, #owner, #addTask{ grid-column:1 / -1; }
+
+input:not(.taskCheck), select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#0d6efd;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:6px;
+    padding:10px;
+    font-size:14px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+#addTask{
+    background:#198754;
+    color:white;
+}
+
+#addTask:hover{
+    background:#157347;
+}
+
+.controls{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:8px;
+}
+
+#start{
+    background:#0d6efd;
+    color:white;
+}
+
+#pause{
+    background:#ffc107;
+    color:black;
+}
+
+#clear{
+    background:#dc3545;
+    color:white;
+}
+
+#taskList{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    max-height:250px;
+    overflow-y:auto;
+}
+
+.empty{
+    text-align:center;
+    padding:20px;
+    color:#777;
+}
+
+.task{
+    padding:10px;
+    border:1px solid #dfe5eb;
+    border-radius:9px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.taskCheck{
+    width:19px;
+    height:19px;
+    flex:0 0 auto;
+    accent-color:#198754;
+    cursor:default;
+}
+
+.taskInfo{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    flex:1;
+}
+
+.ticket{
+    font-weight:bold;
+    color:#222;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.wait{
+    font-size:12px;
+    color:#666;
+    margin-top:2px;
+}
+
+.gapAfterLabel{ display:flex; align-items:center; gap:4px; margin-top:6px; font-size:11px; color:#56616d; }
+input.gapAfter{ width:48px; padding:3px 4px; border:1px solid #cdd6df; border-radius:4px; font-size:11px; text-align:center; }
+
+.taskMeta{ color:#79838e; }
+
+.taskState{
+    flex:0 0 auto;
+    border-radius:20px;
+    padding:4px 7px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.taskState.pending{ background:#e7f0ff; color:#1766c0; }
+.taskState.running{ background:#fff3cd; color:#8b6300; }
+.taskState.completed{ background:#dcf4e5; color:#167342; }
+.taskState.failed{ background:#ffe5e8; color:#b42332; }
+.taskState.internet_failed{ background:#ffe5e8; color:#b42332; }
+.taskState.tab_closed{ background:#ffe5e8; color:#b42332; }
+.taskState.chrome_stopped{ background:#edf0f3; color:#5c6670; }
+.taskState.failed, .taskState.internet_failed, .taskState.tab_closed, .taskState.chrome_stopped{ cursor:pointer; }
+
+.deleteBtn{
+    background:#dc3545;
+    color:white;
+    padding:5px 10px;
+    border-radius:4px;
+    font-size:12px;
+}
+
+.deleteBtn:hover{
+    background:#bb2d3b;
+}
+
+.task.running{
+    border-left:4px solid #e5a300;
+    background:#fffdf5;
+}
+
+.editBtn{
+    background:#e8f0ff;
+    color:#1766c0;
+    padding:5px 8px;
+    border-radius:4px;
+    font-size:12px;
+}
+
+.editBtn:hover{ background:#d7e6ff; }
+
+.task.pending{
+    border-left:4px solid #0d6efd;
+}
+
+.task.completed{
+    border-left:4px solid #198754;
+    background:#f5fbf7;
+}
+
+.task.failed{
+    border-left:4px solid #dc3545;
+}
+
+.task.internet_failed, .task.tab_closed{
+    border-left:4px solid #dc3545;
+}
+
+.task.chrome_stopped{
+    border-left:4px solid #7b8794;
+}
+
+::-webkit-scrollbar{
+    width:6px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#bbb;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#888;
+}
+
+textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:13px;
+    resize:vertical;
+}
+
+.toggle{ color:#fff; background:#198754; }
+.toggle.off{ background:#dc3545; }
+.bulkBox{ background:#fff; border:1px solid #ddd; border-radius:6px; padding:10px; }
+.bulkBox summary{ cursor:pointer; font-weight:bold; }
+.bulkBox p{ margin:8px 0; font-size:12px; color:#666; line-height:1.4; }
+#importTasks{ width:100%; margin-top:8px; background:#0d6efd; color:#fff; }
+.queueHeader{ display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:bold; color:#26323d; }
+.queueSummary{ color:#66717d; font-size:12px; font-weight:normal; }
+
+@media (max-width:400px){
+    body{ width:360px; }
+}
